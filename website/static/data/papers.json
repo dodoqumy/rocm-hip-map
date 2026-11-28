@@ -1,8 +1,342 @@
 {
   "version": 1,
-  "updated": "2026-11-21T14:14:02Z",
-  "total": 194,
+  "updated": "2026-11-28T15:01:22Z",
+  "total": 208,
   "papers": [
+    {
+      "id": "2611.32975v1",
+      "arxiv_id": "2611.32975v1",
+      "title": "Estimating GPU Roofline Arithmetic Intensity with Off-the-Shelf LLMs and Compiler Artifacts",
+      "authors": [
+        "Gregory Bolet",
+        "Giorgis Georgakoudis",
+        "Konstantinos Parasyris",
+        "Harshitha Menon",
+        "Niranjan Hasabnis",
+        "Kirk W. Cameron",
+        "Gal Oren"
+      ],
+      "abstract": "GPU developers use profiling to understand computation and data movement, but access to target hardware can delay optimization. We investigate whether off-the-shelf large language models (LLMs) can estimate Roofline arithmetic intensity (the ratio of floating-point operations (FLOPs) to device-memory bytes) without executing the target GPU workload. We evaluate three models (deepseek-v4-flash, gemini-3.7-flash, and gpt-5.6-sol) across 179 combinations of five kernel families, four NVIDIA and AMD GPUs, four parallel runtimes (CUDA, HIP, OpenMP, and OpenCL), and modified code variants, comparing source-only queries, queries with compiler artifacts, and sandboxed agentic analysis. Compiler artifacts raise the share of arithmetic-intensity estimates within a factor of 1.20 of profiled values from 8-14% to 26-32%, while the resulting bandwidth-bound or compute-bound classifications are correct in 78-92% of runs. With compiler artifacts, FLOP estimates meet the 1.20x tolerance in 59-88% of runs, compared with 36-40% for device-memory traffic. Agentic analysis increases the share of arithmetic-intensity estimates within the 1.20x tolerance by 6.5 percentage points for gpt-5.6-sol, at 3.6x the median cost and 2.5x the median latency of compiler-assisted queries; the other models incur higher costs without a statistically clear improvement. These findings suggest LLM estimates could help prioritize optimization when GPU access is constrained, while identifying cache-dependent device-memory traffic as the main obstacle to precise arithmetic-intensity prediction.",
+      "arxiv_url": "https://arxiv.org/abs/2611.32975v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.32975v1",
+      "published": "2026-11-24",
+      "updated": "2026-11-24",
+      "categories": [
+        "cs.DC",
+        "cs.PF"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "hip",
+        "kernel",
+        "llm",
+        "optimization",
+        "performance",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:08Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.31062v1",
+      "arxiv_id": "2611.31062v1",
+      "title": "X-BQSR: Holistic Acceleration of Base Quality Recalibration for Scalable Genomic Analysis",
+      "authors": [
+        "Eugenio Marinelli",
+        "Ivan Donchev Kabadzhov",
+        "Raja Appuswamy"
+      ],
+      "abstract": "With the continued decline in sequencing costs, genomics-based precision medicine is gaining increasing importance. The Genome Analysis Toolkit (GATK) is the standard framework for converting raw genomic data into actionable variants, but one of its most expensive steps is base quality score recalibration (BQSR), which corrects systematic sequencing errors. Despite significant work on accelerating other parts of the variant calling pipeline, BQSR has not been systematically explored on GPUs. In this work, we analyze BQSR to identify computational and I/O bottlenecks and show that simply offloading key stages to an accelerator is insufficient to achieve overall gains. We then present X-BQSR, a holistic redesign of the entire BQSR pipeline, including I/O, compression, and kernel execution, to better leverage GPU parallelism. We implement X-BQSR using portable SYCL kernels for NVIDIA, AMD, and Intel GPUs, along with native CUDA and HIP backends for comparison, and we evaluate its performance against previous FPGA work. Our evaluation shows up to 141.7x acceleration compared to standard GATK and 8.7x acceleration compared to a proprietary GPU-accelerated solution.",
+      "arxiv_url": "https://arxiv.org/abs/2611.31062v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.31062v1",
+      "published": "2026-11-23",
+      "updated": "2026-11-23",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "hip",
+        "kernel",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:08Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.30849v1",
+      "arxiv_id": "2611.30849v1",
+      "title": "SYCLDB: A Cross-Vendor Heterogeneous Analytical DBMS",
+      "authors": [
+        "Ivan Donchev Kabadzhov",
+        "Eugenio Marinelli",
+        "Raja Appuswamy"
+      ],
+      "abstract": "The rapid growth of AI and analytical workloads has increased the need for fast, interactive analytical data processing. This, in turn, has led to a surge of interest in designing accelerated analytical database engines that can exploit modern GPUs to scale computation. While GPUs provide the massive data-parallelism required by modern analytics, the software landscape remains dominated by closed-source, vendor-locked programming models, like CUDA, limiting portability across multi-vendor GPUs. In this work, we present SYCLDB, an end-to-end analytical database engine built upon the SYCL open standard, designed to enable efficient, hardware-agnostic execution across a wide range of accelerators using a single codebase. By implementing core relational operators as modular SYCL kernels, integrating them with a SQL frontend based on Apache Calcite and Apache Thrift, and supporting Apache Arrow for efficient columnar ingestion, SYCLDB reduces dependence on vendor-specific GPU programming stacks by enabling a single SYCL codebase to execute analytical query pipelines across Intel, AMD, and NVIDIA GPUs.",
+      "arxiv_url": "https://arxiv.org/abs/2611.30849v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.30849v1",
+      "published": "2026-11-23",
+      "updated": "2026-11-23",
+      "categories": [
+        "cs.DB",
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "kernel",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:18Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.28959v1",
+      "arxiv_id": "2611.28959v1",
+      "title": "Portable Extended-Precision Floating-Point Arithmetic for Scientific Computing Kernels",
+      "authors": [
+        "Manas Vishal"
+      ],
+      "abstract": "Many scientific computations need more accuracy than IEEE double precision, but arbitrary precision is often too costly on CPUs and GPUs. Multi-float arithmetic fills this gap by representing each value as an unevaluated sum of IEEE numbers. Existing implementations are generally confined to a CPU, CUDA, or language-specific programming model. We present MultiFloats.cpp, a header-only C++17 library that uses Kokkos to compile the same extended-precision kernels for Serial, OpenMP, CUDA, and HIP. The library supports Float64x2 through Float64x4 (106--212 bits) and the corresponding Float32-based types. We evaluate it using seven SHOC-style kernels and compare against QD, CAMPARY, MPFR, and Julia MultiFloats.jl on A100, GH200, and AMD RX 780M systems. On A100, Float64x4 addition sustains 15,700 MOps/s, or 1.5 times CAMPARY; on CPU, vectorized Float64x4 operations are 4.2--6.6 times faster than QD's qd_real. Addition and multiplication produce 0 ULP error over 10,000 inputs, while Float64x4 division and square root remain within 1.71 and 17.9 ULP, respectively. Thus, extended precision can remain practical and portable without separate backend implementations.",
+      "arxiv_url": "https://arxiv.org/abs/2611.28959v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.28959v1",
+      "published": "2026-11-21",
+      "updated": "2026-11-21",
+      "categories": [
+        "cs.MS"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "hip",
+        "kernel",
+        "modeling-simulation"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:08Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.26840v1",
+      "arxiv_id": "2611.26840v1",
+      "title": "Contention-Aware Flexible Execution for Machine Learning Workloads",
+      "authors": [
+        "Marco Kurzynski",
+        "Shaizeen Aga",
+        "Di Wu"
+      ],
+      "abstract": "Concurrent kernel execution is a ubiquitous paradigm in artificial intelligence (AI) and machine learning (ML) across both training and inference. That said, concurrency causes potential slowdown as concurrent kernels contend for limited GPU resources (cores, caches, memory bandwidth), which are shared between these kernels rather than exclusively available to one, as in isolated execution. This raises an important research question: to what extent does concurrency slow down kernel execution and how can it be mitigated. To answer this question, our work presents two studies. First, we characterize concurrent kernel execution extensively for the first time, to our knowledge. We conduct not just performance analysis of concurrent kernels but also memory behavior under concurrency on state-of-the-art AMD Instinct MI300X GPUs designed for datacenter AI, using the AMD-internal millisecond sampler. Based on the observations, we share insights on the slowdown along two dimensions (memory vs. compute bound, large vs. small kernels) to inform future optimizations. Second, we put the derived insights to use, aiming to deliver higher performance via targeted, flexible overlap of ML operators. Frameworks today make the simple decision of early-first for concurrent kernels, which is suboptimal. Noticing the opportunity that ML dataflow has inherent flexibility in which operators can be overlapped and how hardware resources can be allocated, we deduce simple heuristics to tune both overlap anchors and resource allocation for concurrent kernels to improve performance. We evaluate our proposed contention-aware flexible execution (termed CAFEML) across a variety of ML scenarios (inference decode, inference prefill, training) and demonstrate a speedup of up to 13% end-to-end with simple scheduling changes and no kernel rewrites.",
+      "arxiv_url": "https://arxiv.org/abs/2611.26840v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.26840v1",
+      "published": "2026-11-19",
+      "updated": "2026-11-19",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "inference",
+        "kernel",
+        "machine-learning",
+        "mi300",
+        "optimization",
+        "performance",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:11Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.25218v1",
+      "arxiv_id": "2611.25218v1",
+      "title": "The American Medical Directory Panel: Comparing AI-Assisted and LLM Transcription with Manual Data Entry at Scale",
+      "authors": [
+        "Christian M. Dahl",
+        "Sophie Li",
+        "Rasmus Emil Nyholm",
+        "Maja U. Pedersen",
+        "Anthony Wray"
+      ],
+      "abstract": "How closely does machine transcription agree with manual double-entry data? We digitize the 1912 and 1921 editions of the American Medical Directory, a national register of US physicians with roughly 140,000 and 150,000 entries in the two volumes, and compare five machine-extraction workflows with a full-count double-entered manual transcription. Like many historical directories, the AMD is semi-structured rather than tabular, so errors arise from misreading the layout as well as the text. A script that parses commercial OCR text using rules written by coding agents recovers about 97 percent of manually transcribed records with similar precision, more than a multimodal language model workflow (gemini-2.0.flash) that reads the page images and the OCR text. When the two methods fail, they fail on partly overlapping sets of records, so reconciling their outputs raises both recall and precision to about 98 percent. An open-weight LLM pipeline run on a local GPU server falls between the parser and the multimodal workflow in recall, and replacing the commercial OCR model with an open-source alternative lowers its recall by only about 2 percentage points. As the manual transcription's own error rate is unknown, these rates measure agreement rather than accuracy. Direct processing charges for the commercial OCR and multimodal workflow were about 0.03 euro per page, compared with 14.70 euro per page for manual transcription.",
+      "arxiv_url": "https://arxiv.org/abs/2611.25218v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.25218v1",
+      "published": "2026-11-18",
+      "updated": "2026-11-18",
+      "categories": [
+        "cs.DB",
+        "econ.GN"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "llm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:22Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.22240v1",
+      "arxiv_id": "2611.22240v1",
+      "title": "Cross3DGS: Unified Vulkan-Based 3D Gaussian Splatting Training from Workstations to Mobile Devices",
+      "authors": [
+        "Hiroyuki Sato",
+        "Yusuke Takimoto"
+      ],
+      "abstract": "Scenes captured with handheld and wearable cameras are still shipped to a CUDA workstation for 3D Gaussian Splatting (3DGS) training. Training on the device that captured them, or on its companion phone or laptop, requires more than translating kernels: GPUs and drivers differ in parallel features, memory limits, and command submission, and these differences decide whether a training schedule executes and returns the correct update. We present Cross3DGS, a cross-vendor, cross-platform Vulkan trainer that keeps one optimizer and chooses its execution schedule per device in two steps: rules on device limits, workload size, and observed driver failures exclude the schedules known not to run correctly, and a fixed preference order selects one of the remaining feasible schedules. The same core completes standard-quality training (30k updates, one million Gaussians) on every configuration we measured, spanning NVIDIA, Intel, Arm, Qualcomm, AMD, and Apple GPUs and including Android devices and an iPhone, whereas the existing portable trainers VkSplat and Brush do not run on some of the mobile GPUs. Averaged over 11 scenes on a workstation, Cross3DGS has higher quality than VkSplat with no significant difference in training time, and Brush reports about three times the training time at comparable quality. The final quality of Cross3DGS is nearly identical across devices. A mobile application turns a handheld capture into a viewable model entirely on the device.",
+      "arxiv_url": "https://arxiv.org/abs/2611.22240v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.22240v1",
+      "published": "2026-11-17",
+      "updated": "2026-11-17",
+      "categories": [
+        "cs.CV",
+        "cs.GR"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "hip",
+        "kernel",
+        "optimization",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:18Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.22296v1",
+      "arxiv_id": "2611.22296v1",
+      "title": "SpecSearch: Towards Hardware-Aware Efficient Speculative Decoding",
+      "authors": [
+        "Selin Yildirim",
+        "Ali Zeyrek",
+        "Deming Chen"
+      ],
+      "abstract": "Speculative decoding (SD) accelerates large language model (LLM) inference, but its optimal configuration depends jointly on workload characteristics, GPU hardware, and available memory. For example, on the RTX~5090, the state-of-the-art speculative drafter DFlash achieves $3.50\\times$ the throughput of autoregressive (AR) decoding at low concurrency, but only $0.76\\times$ at high concurrency with short outputs. We present SpecSearch, a hardware-aware search engine that jointly optimizes decoding strategy, draft length, and precision across workload--GPU pairs. Its analytical cost model captures memory and compute constraints to identify feasible configurations and narrow the search space for throughput optimization. Guided by this model, calibration measurements are collected from multiple GPUs. Using the measurements, a Jev-based predictor learns to select high-throughput decoding configurations on held-out GPUs without requiring deployment-GPU calibration. The predictor is parameter-efficiently trained on calibration data, while adapting a frozen Qwen3-4B using LoRA adapters and a linear correction layer. Across NVIDIA RTX~5090, H100, L40 and AMD MI300X GPUs, SpecSearch with full calibration achieves an average of $2.01\\times$ the throughput of AR and $1.36\\times$ the throughput of SD, both served by vLLM. The proposed Jev-based predictor closely matches this search performance with $1.30\\times$ throughput improvement over SD with vLLM, while eliminating the need for held-out GPU calibration. Additionally, it retains $97.36\\%$ of the throughput achieved by SpecSearch that utilizes full calibration.",
+      "arxiv_url": "https://arxiv.org/abs/2611.22296v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.22296v1",
+      "published": "2026-11-17",
+      "updated": "2026-11-17",
+      "categories": [
+        "cs.AI",
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "distributed-computing",
+        "inference",
+        "llm",
+        "mi300",
+        "optimization",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:22Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.22086v1",
+      "arxiv_id": "2611.22086v1",
+      "title": "HyCoInfer: Cloud-Edge Collaborative Inference for Large Language Models on Heterogeneous GPU-FPGA Architectures",
+      "authors": [
+        "Zewen Huang",
+        "Xiangwen Zhuge",
+        "Yingkun Hu",
+        "Zheng Yang",
+        "Qiang Ma"
+      ],
+      "abstract": "Large language model (LLM) serving relies predominantly on cloud GPUs, yet autoregressive decoding is memory-bound and often leaves their arithmetic units underutilized. Edge FPGAs offer attractive decoding efficiency, but are ill suited to sustaining a high-concurrency serving workload alone. This paper presents HyCoInfer, a heterogeneous cloud-edge serving system that assigns prefill to cloud GPUs and distributes decoding across cloud GPUs and edge FPGAs. The design addresses three barriers to practical offloading: capacity balancing across heterogeneous accelerators, the large KV cache crossing a constrained wide-area link, and the latency added by heterogeneous execution. HyCoInfer incorporates FPGA decode capacity into GPU prefill/decode role partitioning and places requests according to queue load, prompt length, and network state. It further combines layer-wise pipelined transfer, decoder-side precomputation, and bandwidth-adaptive KV cache compression based on residual vector quantization. We implement HyCoInfer using two NVIDIA V100 GPUs and an AMD Xilinx Alveo U280 and evaluate it over 100-1000 Mbps links. At 500 Mbps, HyCoInfer delivers up to 4.11 times the request goodput of cloud-only vLLM and reduces mean end-to-end latency by up to 61.1%. Across different network conditions and workloads, the system improves overall serving capacity, with the largest gains on communication-intensive tasks, and reduces per-request energy.",
+      "arxiv_url": "https://arxiv.org/abs/2611.22086v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.22086v1",
+      "published": "2026-11-17",
+      "updated": "2026-11-17",
+      "categories": [
+        "cs.OS",
+        "cs.AI"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "inference",
+        "llm",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:22Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.21677v1",
+      "arxiv_id": "2611.21677v1",
+      "title": "Chimera: A Configurable LLM Decode Accelerator Architecture with Compute-Memory-Floorplan Co-Design for HBM-Equipped Multi-Die FPGAs",
+      "authors": [
+        "Zhiheng Chen",
+        "Yifan Zhang",
+        "Yu-An Chou",
+        "Ye Qiao",
+        "Sitao Huang"
+      ],
+      "abstract": "GPUs are widely used for LLM inference, but single-request decoding is memory-bound, leaving their compute underutilized while they draw substantial power. HBM-equipped FPGAs are well suited to LLM decoding: their customizable datapaths use memory bandwidth more energy-efficiently than GPUs. However, high memory bandwidth alone does not ensure high decode performance: exploiting it requires parallel compute and memory interfaces, whose resource costs and placement on the chip can limit the throughput. We present Chimera, a configurable LLM decode accelerator architecture that co-designs compute, memory access, and floorplan. Specifically, HBM Proxy Ports extend HBM access to compute lanes on every super logic region (SLR) die, and tiered expert storage holds mixture-of-experts weights beyond the HBM capacity. In addition, a unified configuration analysis estimates per-token latency and per-SLR resource use and guides the design of each configuration within resource budgets. On an AMD Alveo U280, we build ten designs for eight dense, mixture-of-experts, hybrid linear/standard-attention, and ternary LLMs, up to an 80B-parameter mixture-of-experts LLM on four memory tiers. Chimera's designs achieve a geometric mean of 1.6$\\times$ the token throughput of prior state-of-the-art FPGA implementations and 3.0$\\times$ and 1.5$\\times$ the energy efficiency of the RTX 3090 and A100 GPUs, setting a new benchmark for LLM decoding on HBM-equipped FPGAs.",
+      "arxiv_url": "https://arxiv.org/abs/2611.21677v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.21677v1",
+      "published": "2026-11-14",
+      "updated": "2026-11-14",
+      "categories": [
+        "cs.AR"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "architecture",
+        "hip",
+        "inference",
+        "llm",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:22Z",
+      "extracted": false,
+      "translated": false
+    },
     {
       "id": "2611.16285v1",
       "arxiv_id": "2611.16285v1",
@@ -80,6 +414,76 @@
       "translated": false
     },
     {
+      "id": "2611.17565v1",
+      "arxiv_id": "2611.17565v1",
+      "title": "Performance-Portable Exact Gaussian Process Regression in Python via SYCL and oneMath",
+      "authors": [
+        "Alexander Strack",
+        "Marcel Graf",
+        "Alexander Van Craen",
+        "Dirk Pflüger"
+      ],
+      "abstract": "Modern multi-vendor GPU environments force a choice between portable code and native performance. GPRat is an open-source Python library for exact Gaussian process regression built on the HPX asynchronous many-task runtime, tiled algorithms, and CPU/CUDA BLAS backends. We contribute a UXL Foundation oneMath backend with a hybrid HPX/SYCL design, extending GPRat to AMD and Intel GPUs. The new SYCL backend comes within 3% of native CUDA on an NVIDIA A30 at the largest problem size and outperforms the GPflow and GPyTorch libraries by up to 1.75x and 2.17x on the A30 and up to 1.79x and 4.62x on an AMD Instinct MI210. On an Intel Arc B580, a consumer-class card with FP64 throughput below our CPUs, the unmodified SYCL backend trails GPRat's CPU backend. Overall, oneMath's dispatch to vendor-native BLAS lets a single SYCL codebase match CUDA on NVIDIA and outperform established Python GP frameworks on AMD, without vendor-specific code.",
+      "arxiv_url": "https://arxiv.org/abs/2611.17565v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.17565v1",
+      "published": "2026-11-12",
+      "updated": "2026-11-12",
+      "categories": [
+        "cs.DC",
+        "cs.LG",
+        "cs.PF"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "machine-learning",
+        "mi300",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:11Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.17108v3",
+      "arxiv_id": "2611.17108v3",
+      "title": "LazyWeights: Decode-on-Demand Edge LLMs",
+      "authors": [
+        "Arnab Sanyal",
+        "Gourav Datta",
+        "Sandeep P. Chinchali"
+      ],
+      "abstract": "Memory determines which large language models (LLMs) an edge device can run and how fast it runs them: capacity limits a 4 GB Jetson Nano, and bandwidth limits an 8 GB Jetson Orin Nano Super. Deployed weight formats (GPTQ, AWQ, and the GGUF K- and I-quants) spend the same number of bits on every integer code of a matrix, although the codes are far from uniform. We present LazyWeights, which keeps these formats, tunes GPTQ so the codes compress, Huffman-codes them losslessly in interleaved lanes, and decodes them on demand in a small unit between DRAM and L2, so GPU kernels run unchanged and DRAM moves only coded bytes. At 1% and 3.5% perplexity budgets, coded Phi-3-mini, Mistral-7B and SmolLM-1.7B are 5.7-31.4% smaller than the best GGUF format. A bit-exact 0.21 mm^2 ASIC decoder unit (1 GHz, 7 nm) cuts Orin latency and energy per token by up to 36% and 38% (54% and 44% with prompt-lookup speculation). On the Nano, LazyWeights needs 58-64% less time and 53-57% less energy per token than the GGUF runtime on the CPU, and runs a streamed Mistral-7B 6.6x faster at 3.89 bits per weight. A Huffman decoder beats an rANS decoder in rate and area at equal throughput, and the unit runs bit-exact on a Zynq UltraScale+ FPGA (AMD ZCU102).",
+      "arxiv_url": "https://arxiv.org/abs/2611.17108v3",
+      "pdf_url": "https://arxiv.org/pdf/2611.17108v3",
+      "published": "2026-11-12",
+      "updated": "2026-11-18",
+      "categories": [
+        "cs.LG",
+        "cs.AR",
+        "cs.CL",
+        "cs.IT"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "architecture",
+        "kernel",
+        "llm",
+        "machine-learning",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:22Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
       "id": "2611.15951v1",
       "arxiv_id": "2611.15951v1",
       "title": "Starscream: Reimagining LLM Sharding on AMD Instinct GPUs with GPU Partitioning",
@@ -147,6 +551,39 @@
       "lifecycle": "latest",
       "fetched_at": "2026-11-14T12:57:08Z",
       "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2611.14041v3",
+      "arxiv_id": "2611.14041v3",
+      "title": "Accelerating matrix-free fast diagonalization and preconditioned linear solvers for high-order finite element discretized elliptic problems on distributed GPUs",
+      "authors": [
+        "Gourab Panigrahi",
+        "Phani Motamarri"
+      ],
+      "abstract": "The time to solution of an iterative solver depends on the number of iterations and the cost per iteration. This paper develops algorithms that reduce both for elliptic problems discretized with high-order continuous finite elements on distributed GPUs, implemented in a unified matrix-free code supporting CUDA, HIP and SYCL. A distributed direct fast-diagonalization (FD) Poisson solver provides exact solutions on tensor-product meshes with direction-wise grading and coefficients varying along one coordinate direction. Its tensor data remain distributed, moved between slab layouts using collective transposes or kept in place by a Schur-complement approach. A two-level hybrid Schwarz preconditioner with FD cell solves (HS-FD) is extended to 2:1 hanging-node octrees with exact local cell inverses, while a p-multigrid preconditioner with Chebyshev--Jacobi smoothing (CJ-pMG) resolves hanging-node constraints at every level within fused kernels. Both approaches exploit FP32, where cell shapes and coefficients allow, within an FP64 conjugate-gradient iteration, adaptively select replicated or distributed coarse levels, support block solves for multiple right-hand sides and determine all parameters from the operator without case-specific tuning. Comparisons with Jacobi-preconditioned conjugate gradients (Jacobi PCG), MFEM, nekRS and deal.II span uniform, graded and octree meshes, layered coefficients, and four applications across NVIDIA, AMD and Intel GPUs. The direct solver is two to three orders of magnitude faster than Jacobi PCG on uniform meshes. HS-FD converges in 11 iterations for the generalised Poisson problem on octree meshes across 8 to 1024 MI250X graphics compute dies. These results provide practical guidelines for solver selection based on mesh structure and coefficient characteristics.",
+      "arxiv_url": "https://arxiv.org/abs/2611.14041v3",
+      "pdf_url": "https://arxiv.org/pdf/2611.14041v3",
+      "published": "2026-11-10",
+      "updated": "2026-11-15",
+      "categories": [
+        "math.NA",
+        "physics.comp-ph"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "hip",
+        "kernel",
+        "mi300",
+        "optimization",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:08Z",
+      "extracted": false,
       "translated": false
     },
     {
@@ -327,6 +764,44 @@
       "lifecycle": "latest",
       "fetched_at": "2026-11-07T12:26:38Z",
       "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2611.06207v2",
+      "arxiv_id": "2611.06207v2",
+      "title": "Performance Portability of Out-of-Kernel Optimizations on GPUs: A Molecular Docking Case Study",
+      "authors": [
+        "Gianmarco Accordi",
+        "Leonardo Beltrame",
+        "Theresa Pollinger",
+        "Jens Domke",
+        "Davide Gadioli",
+        "Gianluca Palermo"
+      ],
+      "abstract": "Achieving performance portability is challenging for irregular scientific applications built as repeated multi-kernel GPU pipelines, because throughput depends on out-of-kernel decisions as much as on kernel efficiency. Using molecular docking as a representative case study, we propose an out-of-kernel tuning methodology that treats batching policy, worker concurrency, and per-worker memory allocation as explicit optimization parameters, replacing backend-dependent occupancy-driven choices with a more portable execution strategy based on explicit resource bounds. We implement this methodology in the muDock mini-app under a manager/worker execution model where multiple host workers share a GPU through independent streams. We then evaluate the methodology on NVIDIA, AMD, and Intel GPUs across CUDA, HIP, and SYCL implementations. Across all evaluated platform/backend pairs, the memory-bounded formulation exceeds the peak throughput of the occupancy-guided baseline. The fully tuned methodology improves the end-to-end throughput on all tested configurations, achieving an average speedup of 1.53x over the baseline.",
+      "arxiv_url": "https://arxiv.org/abs/2611.06207v2",
+      "pdf_url": "https://arxiv.org/pdf/2611.06207v2",
+      "published": "2026-11-04",
+      "updated": "2026-11-16",
+      "categories": [
+        "cs.DC",
+        "cs.PF"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "hip",
+        "kernel",
+        "optimization",
+        "performance",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-11-28T15:01:08Z",
+      "extracted": false,
       "translated": false
     },
     {
