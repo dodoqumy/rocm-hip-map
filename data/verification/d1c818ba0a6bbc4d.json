@@ -2,7 +2,7 @@
   "article_id": "d1c818ba0a6bbc4d",
   "title": "What is ROCm?",
   "source_url": "https://rocm.docs.amd.com/en/latest/what-is-rocm.html",
-  "verified_at": "2026-11-29T09:39:38.927091+00:00",
+  "verified_at": "2026-11-30T10:48:11.721399+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

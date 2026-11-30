@@ -2,7 +2,7 @@
   "article_id": "f864d5eb192f1bdf",
   "title": "ROCm installation for Linux",
   "source_url": "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/index.html",
-  "verified_at": "2026-11-29T09:41:16.958538+00:00",
+  "verified_at": "2026-11-30T10:49:49.831288+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

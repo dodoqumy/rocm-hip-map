@@ -2,7 +2,7 @@
   "article_id": "61efeb69318d0b1e",
   "title": "ROCm release history",
   "source_url": "https://rocm.docs.amd.com/en/latest/release/versions.html",
-  "verified_at": "2026-11-29T09:39:40.927543+00:00",
+  "verified_at": "2026-11-30T10:48:13.721789+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
