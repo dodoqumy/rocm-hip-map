@@ -2,7 +2,7 @@
   "article_id": "1253f1355327b577",
   "title": "System requirements (Linux)",
   "source_url": "https://rocm.docs.amd.com/projects/install-on-linux/en/latest/reference/system-requirements.html",
-  "verified_at": "2026-11-30T10:49:47.830611+00:00",
+  "verified_at": "2026-12-01T18:21:35.143109+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

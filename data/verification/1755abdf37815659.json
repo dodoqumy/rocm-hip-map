@@ -2,7 +2,7 @@
   "article_id": "1755abdf37815659",
   "title": "AMD MI300X tuning guides",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/tuning-guides/mi300x/index.html",
-  "verified_at": "2026-11-30T10:48:33.732410+00:00",
+  "verified_at": "2026-12-01T18:20:21.117162+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

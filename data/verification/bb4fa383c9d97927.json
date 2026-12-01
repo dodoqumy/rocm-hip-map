@@ -2,7 +2,7 @@
   "article_id": "bb4fa383c9d97927",
   "title": "ROCm environment variables",
   "source_url": "https://rocm.docs.amd.com/en/latest/reference/env-variables.html",
-  "verified_at": "2026-11-30T10:48:27.725861+00:00",
+  "verified_at": "2026-12-01T18:20:15.115147+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

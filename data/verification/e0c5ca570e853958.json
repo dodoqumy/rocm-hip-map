@@ -2,7 +2,7 @@
   "article_id": "e0c5ca570e853958",
   "title": "Using hipify-perl",
   "source_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/latest/hipify-perl.html",
-  "verified_at": "2026-11-30T10:49:55.834425+00:00",
+  "verified_at": "2026-12-01T18:21:43.146281+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

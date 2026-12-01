@@ -2,7 +2,7 @@
   "article_id": "49ce523fae4ad671",
   "title": "Using compiler features",
   "source_url": "https://rocm.docs.amd.com/en/latest/conceptual/compiler-topics.html",
-  "verified_at": "2026-11-30T10:49:35.825011+00:00",
+  "verified_at": "2026-12-01T18:21:23.139113+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
