@@ -2,7 +2,7 @@
   "article_id": "2955f36314977d25",
   "title": "Troubleshoot BAR access limitation",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/Bar-Memory.html",
-  "verified_at": "2026-12-01T18:21:03.131577+00:00",
+  "verified_at": "2026-12-02T23:36:09.115565+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
