@@ -2,7 +2,7 @@
   "article_id": "2f4996dde59bf6b3",
   "title": "Use ROCm for AI",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/rocm-for-ai/index.html",
-  "verified_at": "2026-12-02T23:35:57.110816+00:00",
+  "verified_at": "2026-12-04T02:42:32.358088+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
