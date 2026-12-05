@@ -2,7 +2,7 @@
   "article_id": "0d574faecbc15d10",
   "title": "Deep learning frameworks for ROCm",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/deep-learning-rocm.html",
-  "verified_at": "2026-12-04T02:42:40.360972+00:00",
+  "verified_at": "2026-12-05T09:59:16.679116+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
