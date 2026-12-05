@@ -1,8 +1,106 @@
 {
   "version": 1,
-  "updated": "2026-11-28T15:01:22Z",
-  "total": 208,
+  "updated": "2026-12-05T15:11:58Z",
+  "total": 211,
   "papers": [
+    {
+      "id": "2611.40181v1",
+      "arxiv_id": "2611.40181v1",
+      "title": "Scalable Solvers for Implicit Eulerian Models of Magnetized Plasmas",
+      "authors": [
+        "Mark F. Adams"
+      ],
+      "abstract": "Implicit Eulerian models of magnetized plasmas need GPU solvers for their stiff terms: the advection along the magnetic field, the field equation and the collisions. This paper describes such solvers in a discontinuous Galerkin code for gyrokinetic ions and drift-kinetic electrons in tokamaks, written in Kokkos. Its mesh extrudes flux-aligned triangles into field-aligned wedges, joined by a mortar that conserves mass exactly; energy is conserved to the time integrator's O(dt^4) per step. GMRES solves each implicit stage of the advection, preconditioned by an upwind sweep, block Gauss-Seidel in the drift's upwind order. With kinetic electrons at the physical mass ratio, Newton's method solves each stage together with the potential. Its linear solves are preconditioned by the sweep, by a fluid-electron block whose toroidal modes are independent plane problems for a geometric multigrid, and by an approximate transport step that we propose, the inflow transfer: inexpensive passes, each reusing the sweep's block inverses, that carry the fast electrons' inflow across the toroidal subdomains of the parallel decomposition. The solvers are PETSc objects and a custom batched GPU solver for the Landau collisions, published as verified examples, with porting prompts, for an LLM code assistant to implement in a user's code. The Cyclone base case's linear ion-temperature-gradient growth rate with gyrokinetic ions at rho* = 1/100 is 2 to 10% above GYSELA's, and on a shaped plane the geodesic acoustic mode's frequency is within 2% of the shaped-plasma relation, which is itself accurate to a few percent. Weak scaling to 256 NVIDIA A100 and AMD MI250X devices and strong scaling to 192 measure the four-dimensional decomposition of the five-dimensional phase space.",
+      "arxiv_url": "https://arxiv.org/abs/2611.40181v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.40181v1",
+      "published": "2026-11-30",
+      "updated": "2026-11-30",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "llm",
+        "mi300",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-05T15:11:58Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.39032v1",
+      "arxiv_id": "2611.39032v1",
+      "title": "Reducing Memory Traffic in FP4 LLM Training",
+      "authors": [
+        "Chandra Sekhar Mummidi",
+        "Sandip Kundu"
+      ],
+      "abstract": "Native FP4 training retains higher-precision gradient computation and weight-gradient accumulation. Our characterization of NVIDIA Transformer Engine on Blackwell identifies two sources of intermediate global-memory traffic: a numerical boundary, where unavailable scaling information forces gradient materialization, and a kernel boundary, where separate microbatch GEMMs repeatedly store and reload FP32 accumulators. Together, these create a global-memory boundary not inherently required by FP4 arithmetic. We address the numerical boundary through \\emph{producer-local FP4 quantization}, converting gradients within their producing kernels to avoid intermediate BF16 transfers. We address the kernel boundary through register-resident FP32 accumulation across microbatch GEMMs, preserving accumulation order. Under a fixed operand-memory budget, two-microbatch windows across all projections recover 69% of the training-step time savings of four-microbatch accumulation across all projections with roughly one-third of the additional operand storage. On Blackwell, our implementation reduces GPU kernel time by 9.28\\% and improves CUDA Graph training throughput by 9.63%, with a sustained 9.7% improvement over 20 million training tokens and comparable validation perplexity to Transformer Engine NVFP4. FP32 accumulation matches the sequential reference bit for bit across more than 1.2 billion elements. On AMD MI210, optimized software-emulated MXFP4 execution using BF16 GEMMs improves training throughput by 30.9% over the corresponding MXFP4 reference.",
+      "arxiv_url": "https://arxiv.org/abs/2611.39032v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.39032v1",
+      "published": "2026-11-28",
+      "updated": "2026-11-28",
+      "categories": [
+        "cs.AR",
+        "cs.AI",
+        "cs.LG"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "architecture",
+        "cuda",
+        "inference",
+        "kernel",
+        "llm",
+        "machine-learning",
+        "mi300",
+        "optimization",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-05T15:11:58Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2611.36062v1",
+      "arxiv_id": "2611.36062v1",
+      "title": "ForSCF: Portable Multicore and Multi-GPU Fock Builds for Electronic Structure Calculations",
+      "authors": [
+        "Miguel Alonso Mediavilla",
+        "Mark Nicholas Jones",
+        "Stephan P. A. Sauer"
+      ],
+      "abstract": "The construction of the Fock matrix from electron repulsion integrals dominates the cost of Hartree--Fock calculations and limits the performance of the self-consistent field (SCF) step of density functional and post-Hartree--Fock methods. This work discusses opt-UM and opt-Brc, two integral schemes of Palethorpe et al.\\ for graphics processing units (GPUs), based on the McMurchie--Davidson and Head-Gordon--Pople algorithms and defined from recurrence graphs. Whereas the original implementation uses CUDA, the schemes are expressed here in Fortran with compiler directives, so that one source builds with OpenACC for NVIDIA and AMD GPUs and with OpenMP for multicore CPUs. They are adapted to the directive model and to GPUs with smaller caches, and a mixed scheme is introduced that builds the Coulomb matrix with opt-UM and the exchange matrix with opt-Brc. The resulting code, ForSCF, can also serve as the Fock-build engine of other quantum chemistry programs. At a matched per-build error below $10^{-5} E_h$, for polyglycine chains and water clusters on one V100 GPU, ForSCF builds the Fock matrix on average 2.4-3.3 times as fast as GPU4PySCF with STO-3G and the Pople basis sets and 1.2-1-6 times as fast with cc-pVDZ and cc-pVTZ, although GPU4PySCF is faster for the larger water clusters with the latter two. At the largest systems that NWChem completed, ForSCF on one GPU converges RHF calculations 22-207 times as fast as NWChem, PySCF and ORCA on all 32 CPU cores of the same node, and as the Fock-build engine of NWChem it makes direct SCF calculations 13-35 times faster.",
+      "arxiv_url": "https://arxiv.org/abs/2611.36062v1",
+      "pdf_url": "https://arxiv.org/pdf/2611.36062v1",
+      "published": "2026-11-26",
+      "updated": "2026-11-26",
+      "categories": [
+        "physics.comp-ph",
+        "physics.chem-ph",
+        "quant-ph"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "performance",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-05T15:11:55Z",
+      "extracted": false,
+      "translated": false
+    },
     {
       "id": "2611.32975v1",
       "arxiv_id": "2611.32975v1",
@@ -40,7 +138,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:08Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -72,7 +170,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:08Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -104,7 +202,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:18Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -133,7 +231,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:08Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -168,7 +266,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:11Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -199,7 +297,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:22Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -231,7 +329,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:18Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -266,7 +364,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:22Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -300,7 +398,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:22Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -334,7 +432,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:22Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -445,7 +543,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:11Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -480,7 +578,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:22Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -583,7 +681,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:08Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -801,7 +899,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:08Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
