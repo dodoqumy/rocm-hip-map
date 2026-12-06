@@ -2,7 +2,7 @@
   "article_id": "6a9e2e77e04dee75",
   "title": "Contributing to the ROCm documentation",
   "source_url": "https://rocm.docs.amd.com/en/latest/contribute/contributing.html",
-  "verified_at": "2026-12-05T09:59:24.682681+00:00",
+  "verified_at": "2026-12-06T09:41:32.756500+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
