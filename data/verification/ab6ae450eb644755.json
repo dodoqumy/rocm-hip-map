@@ -2,7 +2,7 @@
   "article_id": "ab6ae450eb644755",
   "title": "AMD ROCm documentation",
   "source_url": "https://rocm.docs.amd.com/en/latest/index.html",
-  "verified_at": "2026-12-06T09:40:44.714926+00:00",
+  "verified_at": "2026-12-07T10:46:35.541856+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
