@@ -2,7 +2,7 @@
   "article_id": "a880ea370ea0fe01",
   "title": "Using hipify-clang",
   "source_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/latest/hipify-clang.html",
-  "verified_at": "2026-12-07T10:48:01.569746+00:00",
+  "verified_at": "2026-12-08T12:38:11.907751+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

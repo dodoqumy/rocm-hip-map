@@ -2,7 +2,7 @@
   "article_id": "ffdfd8c70b76e147",
   "title": "Hardware atomics operation support",
   "source_url": "https://rocm.docs.amd.com/en/latest/reference/gpu-atomics-operation.html",
-  "verified_at": "2026-12-07T10:46:27.539479+00:00",
+  "verified_at": "2026-12-08T12:36:37.856195+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

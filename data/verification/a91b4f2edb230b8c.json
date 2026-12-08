@@ -2,7 +2,7 @@
   "article_id": "a91b4f2edb230b8c",
   "title": "Use ROCm for AI inference",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/rocm-for-ai/inference/index.html",
-  "verified_at": "2026-12-07T10:46:57.549515+00:00",
+  "verified_at": "2026-12-08T12:37:07.883376+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

@@ -2,7 +2,7 @@
   "article_id": "878db0871c2390ad",
   "title": "Use ROCm for training",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/rocm-for-ai/training/index.html",
-  "verified_at": "2026-12-07T10:46:49.547164+00:00",
+  "verified_at": "2026-12-08T12:36:59.880494+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
