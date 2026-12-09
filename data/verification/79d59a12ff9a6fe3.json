@@ -2,7 +2,7 @@
   "article_id": "79d59a12ff9a6fe3",
   "title": "ROCm license",
   "source_url": "https://rocm.docs.amd.com/en/latest/about/license.html",
-  "verified_at": "2026-12-08T12:37:59.903154+00:00",
+  "verified_at": "2026-12-09T13:58:04.194282+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
