@@ -1,8 +1,250 @@
 {
   "version": 1,
-  "updated": "2026-12-05T15:11:58Z",
-  "total": 211,
+  "updated": "2026-12-12T21:32:26Z",
+  "total": 220,
   "papers": [
+    {
+      "id": "2612.15982v1",
+      "arxiv_id": "2612.15982v1",
+      "title": "Refit: Model- and Workload-Driven Reconfiguration of Cross-Vendor Clusters for Cost-Efficient LLM Serving",
+      "authors": [
+        "Youhe Jiang",
+        "Ziming Mao",
+        "Jiayi Nie",
+        "Zeyu Cao",
+        "Taiyi Wang",
+        "Haoran Wu",
+        "Hanzhang Shen",
+        "Rika Antonova",
+        "Robert Mullins",
+        "Yi Xu",
+        "Binhang Yuan",
+        "Fangcheng Fu",
+        "Aakanksha Chowdhery",
+        "Adnan Aziz",
+        "Ion Stoica",
+        "Eiko Yoneki"
+      ],
+      "abstract": "Large language model (LLM) serving increasingly runs on cross-vendor clusters. Existing work focuses on optimizing the model deployment on these clusters to maximize LLM serving performance. However, existing clusters are rarely configured for the model and workload they serve, which makes it hard to maximize serving cost-efficiency even with an optimized model deployment. There are two investment paths to reconfigure an existing cross-vendor cluster: (i) adding or removing accelerator chips and (ii) upgrading or downgrading the interconnect links connecting existing accelerator chips. We characterize both paths on cross-vendor clusters, demonstrating how the benefit of each path varies across models and workloads and how the two paths interact. This motivates model- and workload-driven reconfiguration of existing cross-vendor clusters, jointly adjusting accelerator chips and interconnect links to maximize serving cost-efficiency, and informs the configuration of future cross-vendor clusters. We therefore introduce Refit, a cluster reconfiguration framework that takes a target model, its workload, an existing cross-vendor cluster, and an investment budget, and returns the reconfiguration that maximizes serving cost-efficiency. Refit prices both investment paths in one currency with a cost model, simulates each candidate reconfiguration, and selects the reconfiguration and its model deployment with a two-level scheduling algorithm. Across two models and three workloads on two cross-vendor clusters of NVIDIA and AMD GPUs, Refit improves serving cost-efficiency by 45% on average (up to 70%) over the optimized model deployment on the existing cross-vendor cluster, by 12% on average (up to 38%) over adjusting accelerator chips alone, and by 34% on average (up to 64%) over adjusting interconnect links alone.",
+      "arxiv_url": "https://arxiv.org/abs/2612.15982v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.15982v1",
+      "published": "2026-12-10",
+      "updated": "2026-12-10",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "hip",
+        "inference",
+        "llm",
+        "optimization",
+        "performance",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:26Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.13627v1",
+      "arxiv_id": "2612.13627v1",
+      "title": "Blaze: Portable ML Compilation From Plain Loops for Humans and Agents",
+      "authors": [
+        "Manjeet Singh"
+      ],
+      "abstract": "Machine learning operators are simple mathematical loops, yet fast execution depends on hardware-specific memory hierarchies, matrix instructions, and thread synchronization. Existing kernel languages mix these hardware details directly into operator source code: changing a tile size forces coordinated edits across pointer math, shared-memory swizzles, and barriers, leaving memory safety and backward passes unverified and locked to a single vendor. We present Blaze, a typed loop language (.blz), declarative schedule language (Lum, .lum), and MLIR compiler targeting six native backends: NVIDIA CUDA/PTX, AMD ROCm/HSACO, Apple Metal, Arm SME, x86-64/NEON CPUs, and the Apple Neural Engine (ANE). Blaze lowers plain scalar loops over typed views and a 23-format quantization registry into one hardware-neutral tile program (blaze_tile.program), differentiating loops ahead of fusion (--autodiff) and scheduling execution pipelines (blaze_tile.pipeline) from probed hardware tables. Four verification stages guard compilation and execution (checkpoint header checks via verify-spec, 22 hash-anchored Lean 4 compiler theorems, per-compile Z3 and IR checks via --verify, and dual-emitted float64 shadow runs), producing standalone C-ABI shared libraries with @graph capture and replay. Across NVIDIA Blackwell and Ada GPUs, AMD Instinct MI350X, Apple Silicon, and x86-64 CPUs with zero vendor math libraries linked, Blaze matches or outperforms specialized inference engines, torch.compile (TorchInductor), and on-device training frameworks, while enabling live C++17 online speculative draft training and compact, safe schedule search for coding agents.",
+      "arxiv_url": "https://arxiv.org/abs/2612.13627v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.13627v1",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "categories": [
+        "cs.PL",
+        "cs.AR",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "architecture",
+        "cuda",
+        "distributed-computing",
+        "inference",
+        "kernel",
+        "machine-learning",
+        "rocm",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:05Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.13120v2",
+      "arxiv_id": "2612.13120v2",
+      "title": "vla-hip: Real-Time Vision-Language-Action Inference on an AMD APU with HIP Kernels and Reference-Gated Numerics",
+      "authors": [
+        "Alex He",
+        "Andy Luo"
+      ],
+      "abstract": "Vision-language-action (VLA) policies are deployed on small computers next to the robot, where their inference latency sets the control rate. Optimized VLA inference is mature on NVIDIA GPUs and on CPUs. On an AMD Ryzen AI Max+ 395, a recent benchmark finds no fused kernels or low-bit paths for VLAs, and FlashRT's newer RDNA backend runs three policies in BF16. We present vla-hip, a single HIP inference engine that runs eleven open policies on the Radeon 8060S integrated GPU of that chip (gfx1151): SmolVLA, pi0.5, GR00T N1.7, VLA-JEPA, TurboVLA, VLA-Adapter, Xiaomi-Robotics-0 and -1, LingBot-VLA-V2, X-VLA, and the world-action model LingBot-VA. Every model is gated numerically against an independent CPU reference (action cosine at least 0.9999 for the models with a C++ reference), every release is checked bit for bit against the previous one, and every model runs in a simulated closed loop, where its task success matches the reference engine's. vla-hip is 7.9 to 22.7 times faster than the CPU reference engines, 2.4 to 8.1 times faster than vla.cpp's own ROCm backend, 1.7 to 3.7 times faster than the best PyTorch configuration on the same GPU, and uses 3 to 13 times less energy per inference than vla.cpp's engines. In a GEAR-SONIC whole-body stack on a simulated Unitree G1, the same GR00T N1.7 checkpoint runs at half the observation-to-action latency of a PyTorch ROCm path on this chip (approximately 65 ms against 123 ms at 5 Hz), holds that margin for thirty minutes, and leaves the 1 kHz bus and 50 Hz decoder their own cores. An ablation shows that the gain comes from GEMM and attention kernels shaped for the few-row matrices of a VLA call, not from launch overhead: graph capture changes latency by at most 2%. The code, the gates and every measurement script are open source.",
+      "arxiv_url": "https://arxiv.org/abs/2612.13120v2",
+      "pdf_url": "https://arxiv.org/pdf/2612.13120v2",
+      "published": "2026-12-08",
+      "updated": "2026-12-09",
+      "categories": [
+        "cs.RO",
+        "cs.PF"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "hip",
+        "inference",
+        "kernel",
+        "optimization",
+        "performance",
+        "rdna",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:05Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.12468v1",
+      "arxiv_id": "2612.12468v1",
+      "title": "Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations",
+      "authors": [
+        "Yunqi Zhang",
+        "Vassil Dimitrov",
+        "Shaileshh Bojja Venkatakrishnan",
+        "Shayan Hamidi Dehshali"
+      ],
+      "abstract": "Components of large language model (LLM) systems that should compute the same function do not: a training engine that rescores reinforcement learning (RL) rollouts gets different log-probabilities than the inference engine that generated them, GPUs from different vendors and generations give different outputs, and auditors cannot tell tampering and bugs from numerical noise. Implementations add the same products in different orders, and rounding to BF16 occasionally turns a last-bit difference into a different stored value. Existing fixes, such as deterministic, batch-invariant kernels, make every component run the same kernels in the same order, which ties agreement to one implementation. We specify the result instead. Under correctly rounded inference, every stored value is the exact result of its operation, rounded once, so any two compliant implementations produce identical bits, whatever their kernels, batching, parallelism, or GPU. Exact computation is slow, but today's FP32 results almost always round correctly already. Certified rounding keeps fast tensor-core arithmetic, proves most outputs correctly rounded with a rigorous error bound from a validated hardware model, and recomputes the rest. For attention, an integer base-2 running maximum makes FlashAttention's BF16 probabilities independent of tiling. With Certunda, our implementation, the whole Llama-3.1-8B-Instruct model gives the same bits on NVIDIA H100 and AMD MI300X across batch sizes, tensor-parallel degrees, and decoding modes, and only 2-8% of linear-layer outputs are recomputed. Our RL rollouts generated on MI300X and rescored on H100 agree on every log-probability, while vLLM and Hugging Face differ on more than 90% of tokens. In small-batch decoding, certification costs 1.6-2.2x the same kernel without it, and with FP64 matrix units for larger batches, certified rounding is 6-144x faster than exact accumulation.",
+      "arxiv_url": "https://arxiv.org/abs/2612.12468v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.12468v1",
+      "published": "2026-12-08",
+      "updated": "2026-12-08",
+      "categories": [
+        "cs.LG",
+        "cs.CL",
+        "cs.DC",
+        "cs.MS"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "inference",
+        "kernel",
+        "llm",
+        "machine-learning",
+        "mi300",
+        "modeling-simulation",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:26Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.11575v1",
+      "arxiv_id": "2612.11575v1",
+      "title": "SamePath: Full-Stack Deterministic LLM Inference Across GPU Generations and Vendors",
+      "authors": [
+        "Yifei Wang",
+        "Jianxing Qin",
+        "Hancheng Ye",
+        "Qinsi Wang",
+        "Tingjun Chen",
+        "Hai \"Helen\" Li",
+        "Danyang Zhuo",
+        "Yiran Chen"
+      ],
+      "abstract": "LLM inference is deterministic when the same model checkpoint, prompt, and seed always yield bit-identical tokens and log-probabilities across runs. This property underpins stable on-policy reinforcement learning, reproducible evaluation, and verifiable serving. In practice, however, non-determinism arises across every layer of the serving stack: scheduling, speculative decoding, and parallelism in the runtime; kernels and compilers; and the instruction sets and tensor cores of the hardware. As a result, existing determinism easily breaks whenever runtime features, model families, GPU generations, or hardware vendors change. What does it take to make determinism full-stack, agnostic to both runtime and hardware? We present SamePath, the first serving system to achieve bit-identical determinism for BF16 checkpoints across NVIDIA and AMD GPUs. SamePath enforces one invariant at every layer of the serving stack, where each output value is computed by the same arithmetic operations in the same order, regardless of how its request is batched, scheduled, or parallelized. Its three tiers, Family, Cross, and XV, trust progressively fewer hardware operations and so reach farther: Hopper and Blackwell, four NVIDIA generations, and NVIDIA with AMD. Across eight GPU types and four models, SamePath retains 60-81% of default non-deterministic throughput within a GPU family and up to 55% across vendors, outperforming SGLang's same-GPU deterministic mode by up to 2.6x (Family) and 2.0x (XV). Code will be released at https://github.com/Afterglow231/SamePath .",
+      "arxiv_url": "https://arxiv.org/abs/2612.11575v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.11575v1",
+      "published": "2026-12-07",
+      "updated": "2026-12-07",
+      "categories": [
+        "cs.DC",
+        "cs.OS"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "inference",
+        "kernel",
+        "llm",
+        "performance",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:26Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.06990v1",
+      "arxiv_id": "2612.06990v1",
+      "title": "WeaveProfiler: Automated Intra-Kernel GPU Profiling for Modern AI Workloads",
+      "authors": [
+        "Ziyu Huang",
+        "Antian Liang",
+        "Tianwei Qiao",
+        "Sicheng He",
+        "Hongzhe Yan",
+        "Weihan Zeng",
+        "Xinhao Luo",
+        "Zihan Liu",
+        "Minyi Guo",
+        "Shixuan Sun",
+        "Xuefeng Liu",
+        "Chao Jiang",
+        "Limin Xiao",
+        "Weifeng Zhang",
+        "Qingyun Chen",
+        "Jingwen Leng"
+      ],
+      "abstract": "Modern AI workloads rely on complex GPU kernels, such as warp-specialized and deeply pipelined kernels, whose optimization requires per-warp timelines that vendor hardware profilers do not provide. As AI coding agents increasingly optimize such kernels, these timelines must come from agent-native instrumentation that runs automatically and reliably. Existing intra-kernel software profilers fall short in three ways: they need manual probe placement, and automating it with free-form LLM code edits is error-prone and leaves trace correctness unchecked; most of them treat asynchronous operations as synchronous, hiding in-flight pipeline depth and wait stalls; and their heavy register or shared-memory usage can cause spills or occupancy drops. To address these limitations, we present WeaveProfiler, an agent-native intra-kernel profiling framework. WeaveProfiler decouples LLM stage identification from deterministic probe injection and closed-loop validation. It pairs each asynchronous operation with the wait that completes it, within and across warps, to track in-flight pipeline depth and wait stalls. It keeps each warp's write position in a single register and uses no shared-memory buffer, minimizing spills and occupancy drops. Across CUDA C++, HIP C++, Triton, and CuTeDSL on NVIDIA and AMD GPUs, WeaveProfiler yields validated timelines on 15 kernels, including production kernels, at a 2.9% median overhead and guides a 1.47x speedup on an 8xH20 MoE kernel by exposing idle bubbles and serialized communication.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06990v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.06990v1",
+      "published": "2026-12-04",
+      "updated": "2026-12-04",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "hip",
+        "kernel",
+        "llm",
+        "optimization",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:11Z",
+      "extracted": false,
+      "translated": false
+    },
     {
       "id": "2611.40181v1",
       "arxiv_id": "2611.40181v1",
@@ -28,6 +270,34 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-05T15:11:58Z",
+      "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2611.40181v2",
+      "arxiv_id": "2611.40181v2",
+      "title": "Scalable Solvers for Implicit Eulerian Models of Magnetized Plasmas",
+      "authors": [
+        "Mark F. Adams"
+      ],
+      "abstract": "This paper describes GPU solvers for the stiff terms of an implicit Eulerian model of magnetized plasmas, the advection along the magnetic field, the field equation and the collisions, in a Kokkos discontinuous Galerkin code for gyrokinetic ions and drift-kinetic electrons in tokamaks. Its mesh extrudes flux-aligned triangles into field-aligned wedges, joined by a mortar that conserves mass exactly; energy is conserved to the time integrator's $O(Δt^4)$ per step on circular meshes when the velocity grid has a node at $v_\\parallel = 0$, and otherwise up to a measured discretization term at the mortar. GMRES solves each implicit stage of the advection, preconditioned by an upwind sweep, block Gauss-Seidel in the drift's upwind order. With kinetic electrons at the physical mass ratio, Newton's method solves each stage with the potential. Its linear solves are preconditioned by the sweep, by a fluid-electron block whose toroidal modes are independent plane problems, and by an inflow transfer, passes that reuse the sweep's block inverses to carry the fast electrons' inflow across the toroidal subdomains. The solvers are PETSc objects and a custom batched GPU solver for the Landau collisions, published as verified examples with porting prompts for an LLM code assistant. With gyrokinetic ions at $ρ^* = 1/100$, the Cyclone base case's linear ion-temperature-gradient growth rate over our fit windows is 1.02 to 1.10 times GYSELA's published rate at $ρ^* = 1/180$ when we run our canonical equilibrium, and 0.80 to 0.90 times when we run GYSELA's profiles; the shaped geodesic acoustic mode's frequency is within 2% of Gao's relation. Weak scaling to 256 NVIDIA A100s and 256 AMD MI250X graphics compute dies (GCDs), a $ρ^*$ ladder of the shaped kinetic-electron model to 1,728 GCDs, and strong scaling to 192 GCDs measure the 4D decomposition of the 5D phase space.",
+      "arxiv_url": "https://arxiv.org/abs/2611.40181v2",
+      "pdf_url": "https://arxiv.org/pdf/2611.40181v2",
+      "published": "2026-11-30",
+      "updated": "2026-12-07",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "llm",
+        "mi300",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:26Z",
       "extracted": false,
       "translated": false
     },
@@ -66,7 +336,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-05T15:11:58Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -98,7 +368,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-05T15:11:55Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -232,6 +502,35 @@
       "lifecycle": "latest",
       "fetched_at": "2026-11-28T15:01:08Z",
       "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2611.28959v2",
+      "arxiv_id": "2611.28959v2",
+      "title": "Portable Extended-Precision Floating-Point Arithmetic for Scientific Computing Kernels",
+      "authors": [
+        "Manas Vishal"
+      ],
+      "abstract": "Many scientific computations need more accuracy than IEEE double precision, but arbitrary precision is often too costly on CPUs and GPUs. Multi-float arithmetic fills this gap by representing each value as an unevaluated sum of IEEE numbers. Existing implementations are generally confined to a CPU, CUDA, or language-specific programming model. We present MultiFloats.cpp, a header-only C++17 library that uses Kokkos to compile the same extended-precision kernels for Serial, OpenMP, CUDA, and HIP. The library supports Float64x2 through Float64x4 (106--212 bits) and the corresponding Float32-based types. We evaluate it using seven SHOC-style kernels and compare against QD, CAMPARY, MPFR, and Julia MultiFloats.jl on A100, GH200, and AMD RX 780M systems. On A100, Float64x4 addition sustains 15,700 MOps/s, or 1.5 times CAMPARY; on CPU, vectorized Float64x4 operations are 4.2--6.6 times faster than QD's qd_real. Addition and multiplication produce 0 ULP error over 10,000 inputs, while Float64x4 division and square root remain within 1.71 and 17.9 ULP, respectively. Thus, extended precision can remain practical and portable without separate backend implementations.",
+      "arxiv_url": "https://arxiv.org/abs/2611.28959v2",
+      "pdf_url": "https://arxiv.org/pdf/2611.28959v2",
+      "published": "2026-11-21",
+      "updated": "2026-12-06",
+      "categories": [
+        "cs.MS"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "hip",
+        "kernel",
+        "modeling-simulation"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:11Z",
+      "extracted": false,
       "translated": false
     },
     {
@@ -1351,6 +1650,44 @@
       "lifecycle": "latest",
       "fetched_at": "2026-10-17T10:07:54Z",
       "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2610.16190v2",
+      "arxiv_id": "2610.16190v2",
+      "title": "A New Lens on Multi-GPU Communication: API-Level Memory Models for Portable Optimization",
+      "authors": [
+        "Johnathan Alsop",
+        "Bradford Beckmann",
+        "Brandon Potter",
+        "Jiakun Yan",
+        "Aurelien Bouteiller",
+        "Omri Mor",
+        "Fabian Ritter",
+        "Tony Tye",
+        "Sameer Sahasrabuddhe"
+      ],
+      "abstract": "As network communication increasingly becomes a performance bottleneck for ML and HPC workloads, it is more important than ever to optimize multi-GPU data transfers. Recently, low-level device APIs have emerged that allow programmers to perform fine-grain optimizations via one-sided put/get operations triggered directly from the device. However, the communication libraries providing these device APIs (e.g., rocSHMEM, MSCCL++, and NCCL/RCCL GIN) currently lack a rigorous memory model defining how their primitives interact with the underlying memory systems. Without this, emerging HPC and ML workloads aggressively optimizing network communication via device APIs can be brittle, error-prone, and face compatibility and inter-operability challenges. This paper proposes the use of API-level memory models for these emerging device communication APIs. An API-level memory model defines the memory semantics of communication API calls in a way that abstracts lower-level details from the API user and simplifies development. This work defines one such model for device-side communication (implemented in AMD's recently open sourced rocSHMEM library) and demonstrates how formal relaxations to such a model can enable low-level LLM performance optimizations while retaining a well-defined standardized interface. Specifically, we describe how updating the SHMEM API implemented by rocSHMEM can properly support cache bypassing for network data, improving performance of a collective communication workload by up to 2.48x, a fused compute+communication workload by up to 1.77x, and a state-of-the-art expert-parallel communication workload by up to 1.18x.",
+      "arxiv_url": "https://arxiv.org/abs/2610.16190v2",
+      "pdf_url": "https://arxiv.org/pdf/2610.16190v2",
+      "published": "2026-10-12",
+      "updated": "2026-12-09",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "hpc",
+        "llm",
+        "optimization",
+        "performance"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-12T21:32:26Z",
+      "extracted": false,
       "translated": false
     },
     {
