@@ -2,7 +2,7 @@
   "article_id": "6b32168ef7086dda",
   "title": "ROCm consolidated changelog",
   "source_url": "https://rocm.docs.amd.com/en/latest/release/changelog.html",
-  "verified_at": "2026-12-13T15:14:41.364038+00:00",
+  "verified_at": "2026-12-14T16:36:23.620723+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
