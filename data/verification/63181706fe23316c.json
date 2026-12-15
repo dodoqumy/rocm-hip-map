@@ -2,7 +2,7 @@
   "article_id": "63181706fe23316c",
   "title": "Setting the number of compute units",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/setting-cus.html",
-  "verified_at": "2026-12-14T16:36:47.680448+00:00",
+  "verified_at": "2026-12-15T20:59:39.415055+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
