@@ -2,7 +2,7 @@
   "article_id": "3589201866de3309",
   "title": "Model quantization techniques",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/rocm-for-ai/inference-optimization/model-quantization.html",
-  "verified_at": "2026-12-15T20:59:59.421758+00:00",
+  "verified_at": "2026-12-16T13:00:27.863796+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
