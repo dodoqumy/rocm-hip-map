@@ -2,7 +2,7 @@
   "article_id": "ca637dc460b05654",
   "title": "Building documentation",
   "source_url": "https://rocm.docs.amd.com/en/latest/contribute/building.html",
-  "verified_at": "2026-12-16T13:00:49.872699+00:00",
+  "verified_at": "2026-12-17T07:57:06.820278+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

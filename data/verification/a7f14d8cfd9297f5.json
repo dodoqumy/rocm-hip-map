@@ -2,7 +2,7 @@
   "article_id": "a7f14d8cfd9297f5",
   "title": "Data types and precision support",
   "source_url": "https://rocm.docs.amd.com/en/latest/reference/precision-support.html",
-  "verified_at": "2026-12-16T12:59:47.847222+00:00",
+  "verified_at": "2026-12-17T07:56:04.802494+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
