@@ -1,8 +1,183 @@
 {
   "version": 1,
-  "updated": "2026-12-12T21:32:26Z",
-  "total": 220,
+  "updated": "2026-12-19T11:29:07Z",
+  "total": 229,
   "papers": [
+    {
+      "id": "2612.27623v1",
+      "arxiv_id": "2612.27623v1",
+      "title": "Advancing Agentic Code Generation and Optimization for AMD AI Engines",
+      "authors": [
+        "Shixin Ji",
+        "Xingzhen Chen",
+        "Ye Yuan",
+        "Jack Adiletta",
+        "Zhuoping Yang",
+        "Peipei Zhou"
+      ],
+      "abstract": "AMD AI Engines (AIEs) promise low-latency, energy-efficient edge deep neural network inference, yet programming them for high performance requires expertise in both general computer architecture and platform-specific microarchitectural features. Large language model (LLM)-based agents have successfully generated high-performance CUDA code for GPUs, but the generation of AIE kernels and graphs remains largely unexplored. Existing work lacks systematic evaluation of LLM-generated code for functional correctness, performance, and optimization cost. We therefore propose ATLAS, an agentic toolchain and dataset for AI Engine compilation, optimization, and composition. The ATLAS dataset contains 180 single-kernel and 34 operator-level design points, targeting AIE-ML v1 on VEK280. Each design point includes a highly efficient, manually tuned reference design and reusable reference tests. The ATLAS framework generates single-tile and operator-level AIE programs through an implementation-evaluation-diagnosis loop that embeds hardware knowledge via skills. We evaluate ATLAS across different backend LLMs, framework configurations, and AIE generations. ATLAS achieves a 100% code-generation correctness rate and 8.17$\\times$ and 2.21$\\times$ higher average performance on single-tile and operator tasks than human-written reference designs. With skills, average operator performance improves by 15% on GPT-6 Astra, 49% on GPT-5.6-Luna, and 83% on DeepSeek 4.1-Flash, compared with the same models without skills. To demonstrate forward portability, we show how the ATLAS dataset and reusable hardware knowledge encapsulated in the ATLAS framework facilitate code generation for AIE-ML v2 on VEK385 and test ATLAS on Polybench kernels. Beyond kernel- or operator-level optimization, we demonstrate through a case study how ATLAS, with a human expert in the loop, accelerates application-level development.",
+      "arxiv_url": "https://arxiv.org/abs/2612.27623v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.27623v1",
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "categories": [
+        "cs.AR"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "architecture",
+        "cuda",
+        "inference",
+        "kernel",
+        "llm",
+        "machine-learning",
+        "optimization",
+        "performance",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:03Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.25731v1",
+      "arxiv_id": "2612.25731v1",
+      "title": "O-MoE: Oblivious Mixture-of-Experts in Confidential LLM Inference",
+      "authors": [
+        "Yucheng Fu",
+        "Tianyao Gu",
+        "Andrew Krapivin",
+        "Rui Zhao",
+        "Tingfeng Lan",
+        "Hanshen Xiao",
+        "Elaine Shi",
+        "Tianhao Wang"
+      ],
+      "abstract": "Mixture-of-Experts (MoE) LLMs activate only a few experts for each token, so offloading the massive expert weights to CPU DRAM has become a standard practice. In confidential computing, however, this offloading incurs leakage beyond hardware protection: the host observes the input-dependent access traces to the expert weights, and recent works have used such leakage to extract private prompts and responses. We propose O-MoE, an oblivious inference framework for MoE models in heterogeneous CPU-GPU confidential computing. O-MoE centers on an oblivious routing kernel that performs byte-level indexing with SIMD vector instructions. The kernel is fused with the feed-forward computation, which consumes routed slices of expert weights in cache to minimize DRAM traffic. For decoding a single token, where loading all the experts into cache is costly, we adapt the square-root ORAM to read the experts directly without materializing a stash, reusing our routing kernel for reshuffling. We integrate O-MoE into SGLang and serve production MoE models of 80B-400B parameters, with the expert weights in an AMD SEV-SNP confidential VM and the attention weights in an NVIDIA H100 in confidential computing mode. Prefilling 1024 tokens takes 3.0-14.5 seconds, 2.7-44x faster than the SGLang implementation that accesses all experts and 59-113x faster than the state-of-the-art oblivious algorithm that materializes the activated experts in DRAM. Decoding takes 0.22-0.75 seconds for each forward pass, 2.0-3.8x faster than our fused routing and 57-107x faster than SONIC, the state-of-the-art ORAM for hardware enclaves.",
+      "arxiv_url": "https://arxiv.org/abs/2612.25731v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.25731v1",
+      "published": "2026-12-16",
+      "updated": "2026-12-16",
+      "categories": [
+        "cs.CR"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "inference",
+        "kernel",
+        "llm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:07Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.25078v1",
+      "arxiv_id": "2612.25078v1",
+      "title": "Estimating LLM Serving Latency Near and Beyond the Training Data",
+      "authors": [
+        "Yasmin Moslem",
+        "John D. Kelleher"
+      ],
+      "abstract": "Choosing hardware for serving a large language model (LLM) requires latency estimates for GPUs and models that have not been measured. In this work, we investigate how the error of such estimates changes when the GPU, the model, or the deployment's configuration differs from the training data, and how much one measured run on the target GPU improves them. We predict time per output token (TPOT) with a roofline bound computed from public specifications and with learned corrections to it. We hold out GPUs, GPU families, models, and attention designs from 3,286 runs of the public InferenceX benchmark. We then test the methods blind on five batches of our own measurements on eleven GPUs, released as ServeRoofline-Bench. Near the training data, the learned methods have median TPOT errors of 11.7 to 12.4%, against 68.5% for the bound. On our runs, corrections trained on InferenceX alone overestimate latency on about nine runs in ten. Most InferenceX runs serve large models on four or eight GPUs and stay far below the bound, while most of ours use one or two GPUs and come close to it. Adding 530 of our runs to the InferenceX training data reduces the correction's median error from 63.0% to 11.5% on three GPUs absent from all training data, with models that are in our training runs. Scored on held-out InferenceX runs, the same addition significantly lowers the error at three of the six hold-out levels and raises it by 2.7 points at one. With one short run on the target GPU, rescaling the bound gives a median error below 7% in every blind test on NVIDIA GPUs, and 21.7 to 23.3% on AMD MI350X. On our NVIDIA runs, a correction trained on similar runs has a lower median error than the bound alone in every blind test where it was scored. We also release ServeRoofline, a tool that estimates TPOT before a deployment is measured, with or without one run on the target GPU.",
+      "arxiv_url": "https://arxiv.org/abs/2612.25078v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.25078v1",
+      "published": "2026-12-15",
+      "updated": "2026-12-15",
+      "categories": [
+        "cs.PF",
+        "cs.DC",
+        "cs.LG"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "inference",
+        "llm",
+        "machine-learning",
+        "performance",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:07Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.20381v1",
+      "arxiv_id": "2612.20381v1",
+      "title": "Interlace: Reclaiming Host KV Cache for LLM Agent Workflows",
+      "authors": [
+        "Hailiang Zhao",
+        "Wenzhuo Qian",
+        "Yufei Wang",
+        "Xinkui Zhao",
+        "Xin Du",
+        "Jianwei Yin",
+        "Shuiguang Deng"
+      ],
+      "abstract": "Tool-calling agents keep large private KV histories alive across tool waits. A host cache can hold these histories through the waits, but caches decide what to keep from recency or reuse counts, and a paused workflow looks identical to a finished one. We show that the missing signal is an event, not a prediction: the caller knows when it stops calling. We present Interlace, a workflow lifetime interface and system that publishes an immutable whole-page source for each generation, reclaims the source only when no observed owner or in-flight copy remains, and restores exactly the device extents that a return lacks. Its reclamation rule respects co-owners and outstanding copies and composes with existing cache policies. In a C550 service with 12.58 GiB of device KV and 16 GiB of host KV, Interlace serves all 48 workflows in each order on time at a mean of 19.3 s, where vLLM APC and stock LMCache serve four at 112.2 and 125.1 s. Adding only the completion rule to LMCache raises full initial-history availability at host lookup from 11 to 96 of 96 returns per order and timely attainment from 4 to 48. Fast restoration is an independent requirement; device coverage, host capacity, and cold-call headroom determine where the rule pays, and the same interface transfers to an Ascend NPU, an H20 GPU, and an AMD GPU.",
+      "arxiv_url": "https://arxiv.org/abs/2612.20381v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.20381v1",
+      "published": "2026-12-13",
+      "updated": "2026-12-13",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "llm",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:07Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.20313v1",
+      "arxiv_id": "2612.20313v1",
+      "title": "NexTron: Next-Generation Training Engine for Frontier Models",
+      "authors": [
+        "Zhengqing Yuan",
+        "Jiahao Li",
+        "Qin Zhang"
+      ],
+      "abstract": "The cost of advancing frontier intelligence depends as much on software as on hardware. We present NexTron, Physion Labs' GPU-agnostic training engine, which introduces a new paradigm for model training by breaking the traditional dependence of model scale and training efficiency on GPU memory capacity through a RAM-centric architecture: persistent model states reside in host RAM, while GPU high-bandwidth memory (HBM) holds only the working set of computation. This separation enables larger batches, less recomputation, and longer contexts, while the runtime overlaps data movement and state updates with GPU execution. Across 14 open dense and Mixture-of-Experts (MoE) models spanning 4B to 2.8T parameters on 8 to 224 NVIDIA H100 GPUs, NexTron achieves up to 54.9% Model FLOPs Utilization (MFU) in BF16, scales MoE pre-training to 224 GPUs at 97.5% of linear throughput, and enables full-parameter training of the 2.8T-parameter Kimi-K3.1-Pro at a million-token context length. On the same models, NexTron achieves 1.13--6.6$\\times$ the per-GPU throughput of NVIDIA's fastest published Megatron Bridge runs, including one using FP8 matrix multiplications, and 3.35--21.4$\\times$ that of Megatron Core and DeepSpeed ZeRO-3. On eight AMD Instinct MI325X GPUs, the same engine achieves 45.6% MFU, up to 4.44$\\times$ the throughput of ROCm + Megatron, and 1.22--1.67$\\times$ its own throughput on eight NVIDIA H200 GPUs. In online reinforcement learning, NexTron achieves 1.3--3.3$\\times$ the GRPO iteration throughput of veRL and Miles on Qwen3.8-27B using the same 16 GPUs, with GRPO and vLLM rollouts demonstrated across eight models on up to 96 GPUs. Within the same hardware budget, NexTron enables the training of far larger models while extracting substantially more computational performance from existing GPUs.",
+      "arxiv_url": "https://arxiv.org/abs/2612.20313v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.20313v1",
+      "published": "2026-12-12",
+      "updated": "2026-12-12",
+      "categories": [
+        "cs.CL",
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "distributed-computing",
+        "llm",
+        "performance",
+        "rocm",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:28:49Z",
+      "extracted": false,
+      "translated": false
+    },
     {
       "id": "2612.15982v1",
       "arxiv_id": "2612.15982v1",
@@ -47,7 +222,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:26Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -83,7 +258,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:05Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -117,7 +292,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:05Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -156,7 +331,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:26Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -195,7 +370,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:26Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -242,6 +417,53 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:11Z",
+      "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2612.06990v2",
+      "arxiv_id": "2612.06990v2",
+      "title": "WeaveProfiler: Automated Intra-Kernel GPU Profiling for Modern AI Workloads",
+      "authors": [
+        "Ziyu Huang",
+        "Antian Liang",
+        "Tianwei Qiao",
+        "Sicheng He",
+        "Hongzhe Yan",
+        "Weihan Zeng",
+        "Xinhao Luo",
+        "Zihan Liu",
+        "Minyi Guo",
+        "Shixuan Sun",
+        "Xuefeng Liu",
+        "Chao Jiang",
+        "Limin Xiao",
+        "Weifeng Zhang",
+        "Qingyun Chen",
+        "Jingwen Leng"
+      ],
+      "abstract": "Modern AI workloads rely on complex GPU kernels, such as warp-specialized and deeply pipelined kernels, whose optimization requires per-warp timelines that vendor hardware profilers do not provide. As AI coding agents increasingly optimize such kernels, these timelines must come from agent-native instrumentation that runs automatically and reliably. Existing intra-kernel software profilers fall short in three ways: they need manual probe placement, and automating it with free-form LLM code edits is error-prone and leaves trace correctness unchecked; most of them treat asynchronous operations as synchronous, hiding in-flight pipeline depth and wait stalls; and their heavy register or shared-memory usage can cause spills or occupancy drops. To address these limitations, we present WeaveProfiler, an agent-native intra-kernel profiling framework. WeaveProfiler decouples LLM stage identification from deterministic probe injection and closed-loop validation. It pairs each asynchronous operation with the wait that completes it, within and across warps, to track in-flight pipeline depth and wait stalls. It keeps each warp's write position in a single register and uses no shared-memory buffer, minimizing spills and occupancy drops. Across CUDA C++, HIP C++, Triton, and CuTeDSL on NVIDIA and AMD GPUs, WeaveProfiler yields validated timelines on 15 kernels, including production kernels, at a 2.9% median overhead and guides a 1.47x speedup on an 8xH20 MoE kernel by exposing idle bubbles and serialized communication.",
+      "arxiv_url": "https://arxiv.org/abs/2612.06990v2",
+      "pdf_url": "https://arxiv.org/pdf/2612.06990v2",
+      "published": "2026-12-04",
+      "updated": "2026-12-17",
+      "categories": [
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "hip",
+        "kernel",
+        "llm",
+        "optimization",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:28:53Z",
       "extracted": false,
       "translated": false
     },
@@ -298,6 +520,34 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:26Z",
+      "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2611.40181v3",
+      "arxiv_id": "2611.40181v3",
+      "title": "Scalable Solvers for Implicit Eulerian Models of Magnetized Plasmas",
+      "authors": [
+        "Mark F. Adams"
+      ],
+      "abstract": "This paper describes GPU solvers for the stiff terms of an implicit Eulerian model of magnetized plasmas, the advection along the magnetic field, the field equation and the collisions, in a Kokkos discontinuous Galerkin code for gyrokinetic ions and drift-kinetic electrons in tokamaks. Its mesh extrudes flux-aligned triangles into field-aligned wedges, joined by a mortar that conserves mass exactly; energy is conserved to the integrator's $O(Δt^4)$ per step on circular meshes with a velocity node at $v_\\parallel = 0$. GMRES solves each implicit stage of the advection, preconditioned by a sweep, block Gauss-Seidel in the drift's upwind order. With kinetic electrons at the physical mass ratio, Newton's method solves each stage with the potential, its linear solves preconditioned by the sweep, by a fluid-electron block solved by toroidal modes, and by an inflow transfer across the toroidal subdomains. The solvers are PETSc objects and a batched GPU solver for the Landau collisions, published as verified examples with porting prompts for an LLM code assistant. A closed collision step conserves mass, momentum and energy to rounding and makes the shaped collisional model's step 1.75 times as fast on A100s as its Newton stage. With gyrokinetic ions at $ρ^* = 1/100$, the Cyclone base case's linear growth rate is 1.02 to 1.10 times GYSELA's at $ρ^* = 1/180$ on our canonical equilibrium, and 0.80 to 0.90 times on GYSELA's profiles; the shaped geodesic acoustic mode's frequency and damping agree with our axisymmetric solver's to 0.3%. Weak scaling to 256 NVIDIA A100s and 256 AMD MI250X graphics compute dies (GCDs), a $ρ^*$ ladder of the shaped model to 1,728 GCDs, and strong scaling to 192 GCDs measure the 4D decomposition of the 5D phase space. With fusion alphas born at 3.5 MeV by a charge-neutral source, the stage solves take at most 21 GMRES and 3 Newton iterations.",
+      "arxiv_url": "https://arxiv.org/abs/2611.40181v3",
+      "pdf_url": "https://arxiv.org/pdf/2611.40181v3",
+      "published": "2026-11-30",
+      "updated": "2026-12-16",
+      "categories": [
+        "physics.plasm-ph"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "llm",
+        "mi300",
+        "porting"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:07Z",
       "extracted": false,
       "translated": false
     },
@@ -369,6 +619,38 @@
       "lifecycle": "latest",
       "fetched_at": "2026-12-05T15:11:55Z",
       "extracted": true,
+      "translated": false
+    },
+    {
+      "id": "2611.36062v2",
+      "arxiv_id": "2611.36062v2",
+      "title": "ForSCF: Portable Multicore and Multi-GPU Fock Builds for Electronic Structure Calculations",
+      "authors": [
+        "Miguel Alonso Mediavilla",
+        "Mark Nicholas Jones",
+        "Stephan P. A. Sauer"
+      ],
+      "abstract": "The construction of the Fock matrix from electron repulsion integrals dominates the cost of Hartree-Fock calculations and limits the performance of the self-consistent field (SCF) step of density functional and post-Hartree-Fock methods. This work discusses opt-UM and opt-Brc, two integral schemes of Palethorpe et al. for graphics processing units (GPUs), based on the McMurchie-Davidson and Head-Gordon-Pople algorithms and defined from recurrence graphs. Whereas the original implementation uses CUDA, the schemes are expressed here in Fortran with compiler directives, so that one source builds with OpenACC for NVIDIA and AMD GPUs and with OpenMP for multicore CPUs. They are adapted to the directive model and to GPUs with smaller caches, and a mixed scheme is introduced that builds the Coulomb matrix with opt-UM and the exchange matrix with opt-Brc. The resulting code, ForSCF, can also serve as the Fock-build engine of other quantum chemistry programs. At a matched per-build error below $10^{-5}\\Eh$, for polyglycine chains and water clusters on one V100 GPU, ForSCF builds the Fock matrix on average 2.4-3.3 times as fast as GPU4PySCF with STO-3G and the Pople basis sets and 1.2-1.6 times as fast with cc-pVDZ and cc-pVTZ, and is faster at every system size. At the largest systems that NWChem completed, ForSCF on one GPU converges RHF calculations 25-207 times as fast as NWChem, PySCF and ORCA on all 32 CPU cores of the same node, and as the Fock-build engine of NWChem it makes direct SCF calculations 13-35 times faster.",
+      "arxiv_url": "https://arxiv.org/abs/2611.36062v2",
+      "pdf_url": "https://arxiv.org/pdf/2611.36062v2",
+      "published": "2026-11-26",
+      "updated": "2026-12-15",
+      "categories": [
+        "physics.comp-ph",
+        "physics.chem-ph",
+        "quant-ph"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "performance",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:03Z",
+      "extracted": false,
       "translated": false
     },
     {
@@ -530,7 +812,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:11Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -1412,6 +1694,42 @@
       "translated": false
     },
     {
+      "id": "2612.27245v1",
+      "arxiv_id": "2612.27245v1",
+      "title": "In STeP: Speculative Tensor Parallelism for Concurrent Heterogeneous Inference of LLMs",
+      "authors": [
+        "Viren Luke Radhakrishnan",
+        "Dhruva Kashyap",
+        "Pranav K Nayak",
+        "Chiranjib Bhattacharyya",
+        "Prakash Raghavendra"
+      ],
+      "abstract": "Running dense, open-weight large language models on commercially accessible workstations or single-GPU cloud setups is increasingly desirable due to cost and privacy constraints, particularly on tasks like coding and reasoning. Starting at around 24B parameters, however, they exceed the available GPU VRAM on these setups, forcing reliance on offloading methods that limit throughput, while leaving substantial CPU compute underutilized. Heterogeneous CPU-GPU speculative decoding is the dominant lossless-acceleration framework in this regime, but existing methods are limited by what we refer to as the heterogeneity gap: their CPU and GPU do not co-execute, their draft is a separate set of weights rather than a subnetwork of the verifier, and their VRAM footprint cannot scale to fill the available budget. We observe that channel-saliency methods induce an ordering on the transformer's FFN channels so that the top-k prefix closely approximates the full output, with graceful degradation as k decreases. Building on this observation, we introduce Speculative Tensor Parallelism (STeP), a training-free, self-speculative method that extracts a subnetwork of the verifier as a GPU-resident draft, places the remainder on the CPU, and verifies via concurrent CPU and GPU computation, provably preserving the verifier's sampling distribution. Across dense models from 24B to 123B, GPU memory budgets from 32 to 192 GB, and five benchmarks, STeP outperforms SpecExec and SubSpec by up to 1.6x under greedy decoding and 2.2x at sampling temperature 0.6, surpasses either tensor parallelism or speculative decoding alone, maximally utilizes the available VRAM, and closes the heterogeneity gap.",
+      "arxiv_url": "https://arxiv.org/abs/2612.27245v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.27245v1",
+      "published": "2026-10-24",
+      "updated": "2026-10-24",
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "distributed-computing",
+        "inference",
+        "llm",
+        "performance",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-19T11:29:07Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
       "id": "2610.30868v1",
       "arxiv_id": "2610.30868v1",
       "title": "uGDS: A User-Space Development Kit for High-Performance GPU Direct Storage",
@@ -1687,7 +2005,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-12T21:32:26Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
