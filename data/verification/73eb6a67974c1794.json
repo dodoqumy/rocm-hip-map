@@ -2,7 +2,7 @@
   "article_id": "73eb6a67974c1794",
   "title": "Compatibility matrix",
   "source_url": "https://rocm.docs.amd.com/en/latest/compatibility/compatibility-matrix.html",
-  "verified_at": "2026-12-23T08:04:14.873628+00:00",
+  "verified_at": "2026-12-24T08:04:25.335289+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
