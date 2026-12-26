@@ -1,8 +1,230 @@
 {
   "version": 1,
-  "updated": "2026-12-19T11:29:07Z",
-  "total": 229,
+  "updated": "2026-12-26T12:25:21Z",
+  "total": 235,
   "papers": [
+    {
+      "id": "2612.41052v1",
+      "arxiv_id": "2612.41052v1",
+      "title": "PhysBarrier-WM: Division-Free Polytope Control Barriers, Stateless Antithetic Dithering, and Structure-Preserving Online World Models",
+      "authors": [
+        "Lngel Kyo"
+      ],
+      "abstract": "GPU-parallel controllers for contact-rich manipulation face three coupled failure modes. Planners exploit deterministic 4-bit quantization staircases to hallucinate reward. QP filters stall under divisions and warp divergence. Meanwhile, fixed-model barrier shields lock up when contact wrenches shift. We present PhysBarrier-WM, a three-layer control and safety-shield architecture. Stateless subtractive antithetic dithering removes 4-bit bias without mutable RNG state. A division-free Primal-KKT polytope discrete control barrier filter (DCBF) runs in one Triton kernel with zero divisions and zero FP64 false negatives across 400,000 HiGHS-audited polytopes. It runs 15.03x-15.19x faster than torch.compile PGD-64, 11.3x faster than GPU IPM QP, 47.7x-171.0x faster than 8-core C OSQP, and 835.4x-3,329.8x faster than 8-core HiGHS. Across ROCm and CUDA, 1 kHz graphs hold 0.075-0.115 ms p99 (B=1); R=1 FP32 controls confirm 0.0 MiB Layer 2+3 VRAM. A causal compliant world model adapts contact residuals while keeping the one-step object-control Jacobian identically zero (B_obj = 0). On 3D ManiSkill3 holdouts, PhysBarrier-WM hits 82.3% OOD safe success (0.39% penetration). A 10-seed audit confirms 76.6% bore entry and 67.3% safe success on OOD peg insertion (10/10 wins vs. 10.3% without adaptation). Disturbance-consistent ISSf and 4-DoF SE(3) coupling resolve 3D epilogue lockup, cutting 6.5-12.0 N penetration up to 78.3% and rescuing 1.5 mm clearance 20.6x (0.94% to 19.27%). Across 150 GPUDrive_mini scenes, it cuts reactive failures 3.0x (32.00% to 10.67%, 0.4781 ms p99). It shields frozen Diffusion and Flow-Matching policies without retraining (matching 30.47%/30.63% nominal expert rates), winning 3/3 Diffusion OOD loads via geometric DCBF while exposing bilateral rigid-wall DOB chatter. 1 kHz MuJoCo and pydrake loops hold 0.000 mm overshoot (+1.952 mm margin) via velocity lookahead.",
+      "arxiv_url": "https://arxiv.org/abs/2612.41052v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.41052v1",
+      "published": "2026-12-24",
+      "updated": "2026-12-24",
+      "categories": [
+        "cs.LG",
+        "cs.RO",
+        "eess.SY"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "inference",
+        "kernel",
+        "machine-learning",
+        "rocm",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-26T12:25:02Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.39911v1",
+      "arxiv_id": "2612.39911v1",
+      "title": "Scalable Decentralized Training on Heterogeneous GPU Clusters",
+      "authors": [
+        "Mohammad Abdul Basit",
+        "Adeem Jassani",
+        "Steve Reinhardt",
+        "Tharun Aditya Srikrishnan",
+        "Gerald Penn",
+        "Gabriel Weisz"
+      ],
+      "abstract": "Large language models are typically trained on tightly interconnected, homogeneous GPU clusters, which requires large numbers of co-located accelerators and expensive, power-intensive networking. This makes it difficult to use compute that is spread across heterogeneous or geographically distributed environments. Distributed Low-Communication training (DiLoCo) offers an alternative: workers perform many local optimization steps before synchronizing, which enables training across decentralized, bandwidth-constrained clusters. Existing DiLoCo implementations, however, assume that every cluster has the same number of GPUs. In this work we extend DiLoCo to clusters of unequal size and heterogeneous hardware. We port the open-source Prime framework to AMD GPUs, show that cross-vendor training across AMD Instinct MI250 and NVIDIA V100 clusters matches a homogeneous run, and modify its device mesh so that clusters can contain different numbers of GPUs. To address the convergence problems caused by unequal compute throughput, we study throughput-based gradient weighting, learning-rate scaling, and a momentum look-ahead outer update. On Llama~2 models with 40M and 150M parameters across 8:1, 8:2 and 8:4 cluster configurations, these techniques train stably, and in the 8:1 setting every variant reaches a lower perplexity than an equal-sized synchronous DiLoCo baseline at the same global batch size. We also report two negative results: an asynchronous DiLoCo variant plateaus well above its synchronous counterpart, and a FedProx proximal term does not reduce local divergence enough to help convergence.",
+      "arxiv_url": "https://arxiv.org/abs/2612.39911v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.39911v1",
+      "published": "2026-12-23",
+      "updated": "2026-12-23",
+      "categories": [
+        "cs.DC",
+        "cs.AI"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "distributed-computing",
+        "llm",
+        "mi300",
+        "optimization",
+        "performance",
+        "rocm",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-26T12:25:09Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.35904v1",
+      "arxiv_id": "2612.35904v1",
+      "title": "TAU-Guided Performance Engineering of Julia DMRG: GPU Performance Parity on NVIDIA and AMD, with Distributed-Memory MPI Improvements",
+      "authors": [
+        "Nicholas Chaimov",
+        "Matthew Blomquist",
+        "Gregor Daiß",
+        "Philip Fackler",
+        "Elijah Pelofske",
+        "Patrick Diehl",
+        "Ermal Rrapaj",
+        "Sameer Shende"
+      ],
+      "abstract": "Julia offers a productive environment for high-performance scientific computing, but its just-in-time (JIT) compilation, dynamic dispatch, task runtime, and GPU programming models complicate whole-application performance analysis. We extend the TAU Performance System to support Julia applications through manual and automatic instrumentation, JIT-aware sampling, GPU activity measurement, BLAS interception, and garbage-collection monitoring. We apply these capabilities to a Julia implementation of the density matrix renormalization group (DMRG) method, based on ITensors.jl, for computing Heisenberg-model ground states. Our study considers two complementary execution modes: single-node GPU runs on NVIDIA and AMD systems, and distributed-memory CPU runs using MPI. For the GPU case, TAU identifies substantial platform-dependent costs associated with tensor indexing, memory allocation, synchronization, and dense linear algebra. These measurements expose the sources of observed performance differences between CUDA and ROCm executions and guide targeted changes that address the identified bottlenecks. For distributed-memory runs, TAU provides a unified view of computation and communication behavior across MPI ranks. The resulting workflow demonstrates how language-aware performance measurement can support performance engineering and portability of Julia-based tensor-network applications across heterogeneous HPC systems. Using this workflow, we brought the ROCm implementation to performance parity with or better than CUDA.",
+      "arxiv_url": "https://arxiv.org/abs/2612.35904v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35904v1",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "cs.DC",
+        "cs.PF"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "distributed-computing",
+        "hpc",
+        "performance",
+        "porting",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-26T12:25:02Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.35957v1",
+      "arxiv_id": "2612.35957v1",
+      "title": "When Power Is the Limit: Power-Aware Planning for LLM Training and Serving on AMD Instinct GPUs",
+      "authors": [
+        "Anshu Raina",
+        "Rajesh Poornachandran",
+        "Yanyuan Qin",
+        "Kailash Gogineni",
+        "Ravi Gupta",
+        "Shiksha Patel",
+        "Peyman Razaghi",
+        "Lorri Rao",
+        "Yao Fu",
+        "Meena Arunachalam",
+        "Zhenyu Gu",
+        "Emad Barsoum"
+      ],
+      "abstract": "Data centers often hold GPUs below their rated power to stay within rack and site power limits. Under such a cap, the firmware lowers the GPU's clocks and workloads slow down. A serving stack tuned at full power can then miss its latency targets, and capacity plans made at full power no longer hold. The out-of-the-box deployments under a power budget are a uniform cap on every GPU or fewer GPUs at full power. This paper presents a power model that predicts the speed and energy use of an LLM training or serving workload under a power cap. Its inputs are datasheet specifications and live telemetry. A capacity planner built on the model takes a site's power budget and decides how many GPUs to deploy, in which configuration and at which cap. For training, we measured its plans on a host of AMD Instinct MI355X GPUs at 40-70% of rated power. They ran 1.21-1.46x as fast as fewer GPUs at full power and, at 40%, 1.09-1.14x as fast as the uniform cap. For serving, the planner also splits the GPUs between prompt processing and token generation and caps each group separately. On an eight-GPU MI325X host at 40-70% of rated power, the uniform cap missed a latency target in four of six cases. The plans, chosen before the capped runs, met the latency targets within the power budget in all six. In five of them, they served 1.07-1.76x as many tokens per second as the better out-of-the-box deployment. Across 396 projected cases with 64 GPUs, the median gain is 1.18x, and 1.46x at 40% of rated power. A kernel-generation agent uses the same model to decide whether a kernel should be optimized for speed or energy. On MI355X, the energy-aware objective made a token-generation kernel 1.17x faster than the library and cut its energy per call by 22%.",
+      "arxiv_url": "https://arxiv.org/abs/2612.35957v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.35957v1",
+      "published": "2026-12-21",
+      "updated": "2026-12-21",
+      "categories": [
+        "cs.AI",
+        "cs.DC"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "distributed-computing",
+        "inference",
+        "kernel",
+        "llm",
+        "optimization",
+        "performance",
+        "training"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-26T12:25:09Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.32866v2",
+      "arxiv_id": "2612.32866v2",
+      "title": "ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
+      "authors": [
+        "Lngel Kyo"
+      ],
+      "abstract": "Most 4-bit AdamW optimizers compress optimizer states from 8.0 to 1.00 or 0.51 B/p yet keep a 4.0 B/p FP32 master copy, stalling persistent memory near 4.51-5.52 B/p. We present ZipSRAdamW (v0.1.0 baseline, updated through v0.2.7; pure Python/Triton, zero C++ extensions, Apache-2.0), which eliminates the FP32 master copy on dense 2D blocks while keeping full elementwise second moments across CUDA (SM75/SM80/SM120) and ROCm 6.4. Emb32/LN32 retains sparse embeddings and 1D norms in FP32 with unbiased BF16 stochastic rounding (SR) on 2D weights, yielding 3.10-3.70 B/p persistent storage (1.06 B/p block-128 NF4/Dyn4 state; 3.1071 B/p at 6.74B), zero-division Dyn4 SR (0 mismatches over 16.78M elements, 0 spills, Philox-7), and 2D-only Cautious masking protecting untied lm_head layers. On RTX PRO 6000 SM120, opt.step() beats fused FP32 AdamW across 124M-3.48B (1.65x-2.68x) and torchao 4-bit by 4.73x-14.3x up to 6.74B (fused AdamW OOMs 96 GB); 6.74B fits on 24 GB via CPUOffloadZipSR + step-in-backward (17.79 GiB reserved). A 2x2 SM120 ablation isolates Cautious-2D gains of -0.0732 nat (124M) and -0.1259 nat (774M). Version 2 adds v0.1.1-v0.2.7 updates: RX 7800 XT ROCm 6.4 improves from 0.779x/0.825x (v0.1.0 Wave64 spill) to 2.52x/2.41x with 0 spills; 0 B GPU HostPolyakEMA lowers 124M LAMBADA PPL 120.53->115.15 (1204/5153 vs FP32 1205/5153); 3-seed A100 vs torchao AdamW4bit (BF16 SR) at 3.6991 B/p shows 2.24x in-loop speedup, D1 +0.032 nats (tracks FP32 5.1772 vs 5.1758), D2 -0.062 nats, plus v0.2.7 _mt_cache fix (-2.18 GiB at 1.5B on ROCm). Three-domain results: Gemma-4-E2B RLVR 2-seed tie (85.5% vs 85.5%), Qwen3.5-4B full-FT 73.5->34.7 GiB (497 vs 533 ms LoRA r=16, 58 MB LoRA export), FLUX.1-schnell 11.89B in 81.9 GiB (96 GB GPU, 357 MB export), and PushT 76M (580.3->153.9 MiB opt state, ~1.95x slower BF16 Conv1d caveat). Code: https://github.com/a2o-labs/zipsr-adamw",
+      "arxiv_url": "https://arxiv.org/abs/2612.32866v2",
+      "pdf_url": "https://arxiv.org/pdf/2612.32866v2",
+      "published": "2026-12-20",
+      "updated": "2026-12-22",
+      "categories": [
+        "cs.LG"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "cuda",
+        "kernel",
+        "machine-learning",
+        "optimization",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-26T12:25:02Z",
+      "extracted": false,
+      "translated": false
+    },
+    {
+      "id": "2612.32508v1",
+      "arxiv_id": "2612.32508v1",
+      "title": "RACER2: Proving AI Kernels Equivalent Across Hardware Vendors",
+      "authors": [
+        "Tuan Truong Vu",
+        "Zhen Zhang",
+        "Haoze Wu",
+        "Jun Wu",
+        "Cheng Tan"
+      ],
+      "abstract": "AI kernels are increasingly written for diverse accelerators, such as AMD GPUs and AWS Trainium, and increasingly by AI agents. Both trends make kernel bugs more likely and harder to catch. The standard check, differential testing, compares a kernel's outputs with those of a reference kernel within a tolerance. Across hardware, this tolerance must absorb benign numeric differences; as a result, it hides small bugs, misses inputs that no one sampled, and cannot tell a bug from a rounding difference. This paper presents Racer2, which replaces differential testing with symbolic equivalence checking across hardware. Racer2 builds on two insights: today's LLMs use a small set of operators, and kernels for very different chips agree at the level of mathematical expressions. Racer2 runs each kernel with a symbolic executor for its chip (PTX, AMDGPU LLVM IR, or Trainium's NISA MLIR), and all executors build one shared expression graph that is exact, canonical, and hash-consed. Data-dependent decisions are resolved concolically, and each output equality is decided by a split prover that divides the work between Z3 and SymPy. Racer2 has found 13 new bugs in AMD's official GPU kernel repositories and AWS's official Trainium NKI-library.",
+      "arxiv_url": "https://arxiv.org/abs/2612.32508v1",
+      "pdf_url": "https://arxiv.org/pdf/2612.32508v1",
+      "published": "2026-12-19",
+      "updated": "2026-12-19",
+      "categories": [
+        "cs.SC",
+        "cs.AI",
+        "cs.PL"
+      ],
+      "source_type": "paper",
+      "source_org": "arxiv",
+      "credibility": 4,
+      "tags": [
+        "ai",
+        "hip",
+        "kernel",
+        "llm",
+        "rocm"
+      ],
+      "lifecycle": "latest",
+      "fetched_at": "2026-12-26T12:25:21Z",
+      "extracted": false,
+      "translated": false
+    },
     {
       "id": "2612.27623v1",
       "arxiv_id": "2612.27623v1",
@@ -39,7 +261,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:03Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -74,7 +296,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:07Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -108,7 +330,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:07Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -142,7 +364,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:07Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -175,7 +397,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:28:49Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -464,7 +686,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:28:53Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -548,7 +770,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:07Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -650,7 +872,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:03Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
@@ -1726,7 +1948,7 @@
       ],
       "lifecycle": "latest",
       "fetched_at": "2026-12-19T11:29:07Z",
-      "extracted": false,
+      "extracted": true,
       "translated": false
     },
     {
