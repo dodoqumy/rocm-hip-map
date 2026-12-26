@@ -2,7 +2,7 @@
   "article_id": "89c32522df7551d4",
   "title": "HIPIFY documentation",
   "source_url": "https://rocm.docs.amd.com/projects/HIPIFY/en/latest/index.html",
-  "verified_at": "2026-12-25T08:23:12.043907+00:00",
+  "verified_at": "2026-12-26T07:59:58.397175+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

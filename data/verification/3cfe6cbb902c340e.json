@@ -2,7 +2,7 @@
   "article_id": "3cfe6cbb902c340e",
   "title": "LLM inference frameworks",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/rocm-for-ai/inference/llm-inference-frameworks.html",
-  "verified_at": "2026-12-25T08:22:10.025224+00:00",
+  "verified_at": "2026-12-26T07:58:56.377981+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
