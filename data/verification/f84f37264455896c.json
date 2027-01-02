@@ -2,7 +2,7 @@
   "article_id": "f84f37264455896c",
   "title": "Build ROCm from source",
   "source_url": "https://rocm.docs.amd.com/en/latest/how-to/build-rocm.html",
-  "verified_at": "2027-01-01T09:02:18.782382+00:00",
+  "verified_at": "2027-01-02T08:41:26.823852+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",

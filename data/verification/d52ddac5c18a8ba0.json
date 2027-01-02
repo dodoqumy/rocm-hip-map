@@ -2,7 +2,7 @@
   "article_id": "d52ddac5c18a8ba0",
   "title": "GPU hardware specifications",
   "source_url": "https://rocm.docs.amd.com/en/latest/reference/gpu-arch-specs.html",
-  "verified_at": "2027-01-01T09:01:30.663168+00:00",
+  "verified_at": "2027-01-02T08:40:38.796950+00:00",
   "checks": {
     "content_consistency": {
       "status": "warn",
